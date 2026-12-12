@@ -49,6 +49,11 @@ import com.google.android.mms.pdu.PduComposer;
 import com.google.android.mms.pdu.PduPersister;
 import com.google.android.mms.pdu.SendReq;
 
+import com.google.android.mms.pdu.GenericPdu;
+import com.google.android.mms.pdu.PduComposer;
+import com.google.android.mms.pdu.PduPersister;
+import com.google.android.mms.pdu.SendReq;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -114,7 +119,7 @@ public class MmsRequestRoboTest {
         SendRequest request = new SendRequest(mMmsService, mSubId, Uri.parse(sFakeUri),
                 sFakeLocationUri, /* sentIntent= */ null, /* callingUser= */ CALLING_USER,
                 /* callingPkg= */ null, mCarrierConfigValues, /* context= */ mMmsService,
-                sFakeMessageId, mMmsStats, mTelephonyManager);
+                sFakeMessageId, mMmsStats, mTelephonyManager, /* isInternallyMintedUri= */ false);
         request.mPduData = new byte[sMaxPduSize + 100];
 
         boolean okToSend = request.canTransferPayloadOnCurrentNetwork();
@@ -133,7 +138,7 @@ public class MmsRequestRoboTest {
         SendRequest request = new SendRequest(mMmsService, mSubId, Uri.parse(sFakeUri),
                 sFakeLocationUri, /* sentIntent= */ null, /* callingUser= */ CALLING_USER,
                 /* callingPkg= */ null, mCarrierConfigValues, /* context= */ mMmsService,
-                sFakeMessageId, mMmsStats, mTelephonyManager);
+                sFakeMessageId, mMmsStats, mTelephonyManager, /* isInternallyMintedUri= */ false);
         request.mPduData = new byte[sMaxPduSize - 1];
 
         boolean okToSend = request.canTransferPayloadOnCurrentNetwork();
@@ -152,7 +157,7 @@ public class MmsRequestRoboTest {
         SendRequest request = new SendRequest(mMmsService, mSubId, Uri.parse(sFakeUri),
                 sFakeLocationUri, /* sentIntent= */ null, /* callingUser= */ CALLING_USER,
                 /* callingPkg= */ null, mCarrierConfigValues, /* context= */ mMmsService,
-                sFakeMessageId, mMmsStats, mTelephonyManager);
+                sFakeMessageId, mMmsStats, mTelephonyManager, /* isInternallyMintedUri= */ false);
         request.mPduData = new byte[sMaxPduSize + 1];
 
         boolean okToSend = request.canTransferPayloadOnCurrentNetwork();
@@ -211,7 +216,7 @@ public class MmsRequestRoboTest {
         SendRequest request = new SendRequest(mMmsService, mSubId, caseVariantUri,
                 sFakeLocationUri, /* sentIntent= */ null, /* callingUser= */ CALLING_USER,
                 /* callingPkg= */ "com.android.mms.service", mCarrierConfigValues, /* context= */ mContext,
-                sFakeMessageId, mMmsStats, mTelephonyManager);
+                sFakeMessageId, mMmsStats, mTelephonyManager, /* isInternallyMintedUri= */ false);
         request.mPduData = pduData;
 
         // Stub mockPersister.persist to return a dummy URI
@@ -234,3 +239,4 @@ public class MmsRequestRoboTest {
         assertThat(capturedUri.toString()).isEqualTo("content://mms/sent");
     }
 }
+
